@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}销售台账 - 库存系统{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>💰 销售台账</h2>
+    
+    <!-- 销售登记表单 -->
+    <div class="card">
+        <h3>登记销售</h3>
+        <form method="POST" action="{{ url_for('sales') }}">
+            <select name="product_id" required>
+                <option value="" disabled selected>选择商品</option>
+                {% for product in products %}
+                <option value="{{ product.id }}">
+                    {{ product.name }} (库存: {{ product.stock }})
+                </option>
+                {% endfor %}
+            </select>
+            <input type="number" name="quantity" placeholder="销售数量" min="1" required>
+            <button type="submit">确认销售</button>
+        </form>
+    </div>
+
+    <!-- 销售记录列表 -->
+    <div class="card">
+        <h3>销售记录</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>商品名称</th>
+                    <th>数量</th>
+                    <th>销售时间</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sale in sales %}
+                <tr>
+                    <td>{{ sale.name }}</td>
+                    <td>{{ sale.quantity }}</td>
+                    <td>{{ sale.sale_time }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

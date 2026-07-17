@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}数据统计 - 库存系统{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>📊 数据统计</h2>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>总库存价值</h3>
+            <p class="stat-number">¥{{ total_inventory_value }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>累计销售额</h3>
+            <p class="stat-number">¥{{ total_sales_revenue }}</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>畅销商品 Top 5</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>商品名称</th>
+                    <th>累计销量</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in top_products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.total_qty }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
